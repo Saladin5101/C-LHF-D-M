@@ -17,7 +17,7 @@
 #define CLHFM_REGISTRY_FILE "registry.json"
 
 /* Registry server (placeholder - can be configured) */
-#define CLHFM_DEFAULT_REGISTRY "https://saladin510-orangeyouhome-erath.online"
+#define CLHFM_DEFAULT_REGISTRY "https://localhost:8080"
 
 /* Configuration structure */
 typedef struct {

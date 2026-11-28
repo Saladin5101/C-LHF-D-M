@@ -1,29 +1,29 @@
-# C-LHF&D-M 配置文件处理
+# C-LHF&D-M Configuration File Handling
 
-## 概述
+## Overview
 
-C-LHF&D-M 使用 INI 格式的配置文件来管理各种设置。配置文件自动在首次运行时创建，存储在 `~/.clhfm/config.ini`。
+C-LHF&D-M uses an INI-formatted configuration file to manage various settings. This file is created automatically upon the first run and is stored at `~/.clhfm/config.ini`.
 
-## 配置文件位置
+## Configuration File Location
 
 ```bash
-~/.clhfm/config.ini       # 主配置文件（自动创建）
-~/.clhfm/                 # 配置目录
-├── packages/             # 安装的包
-├── cache/                # 包缓存
-├── registry/             # 包注册表
-└── config.ini            # 配置文件
+~/.clhfm/config.ini       # Main configuration file (created automatically)
+~/.clhfm/                 # Configuration directory
+├── packages/             # Installed packages
+├── cache/                # Package cache
+├── registry/             # Package registry
+└── config.ini            # Configuration file
 ```
 
-## 配置管理命令
+## Configuration Management Commands
 
-### 显示当前配置
+### Display Current Configuration
 
 ```bash
 clhfm config show
 ```
 
-输出示例：
+Example output:
 ```
 === Current Configuration ===
 Registry URL:        https://saladin510-orangeyouhome-erath.online
@@ -35,7 +35,7 @@ Cache Directory:     /home/user/.clhfm/cache
 Registry Directory:  /home/user/.clhfm/registry
 ```
 
-### 获取特定配置参数
+### Retrieve a Specific Configuration Parameter
 
 ```bash
 clhfm config get registry_url
@@ -43,108 +43,106 @@ clhfm config get connection_timeout
 clhfm config get max_concurrent_ops
 ```
 
-### 设置配置参数
+### Set a Configuration Parameter
 
 ```bash
-# 修改 Registry URL
+# Modify the Registry URL
 clhfm config set registry_url https://new-registry.example.com
 
-# 修改连接超时（秒）
+# Modify the connection timeout (in seconds)
 clhfm config set connection_timeout 60
 
-# 修改最大并发操作数
+# Modify the maximum number of concurrent operations
 clhfm config set max_concurrent_ops 64
 ```
 
-### 初始化默认配置
+### Initialize Default Configuration
 
 ```bash
 clhfm config init
 ```
 
-这个命令创建或重置配置文件到默认值。
+This command creates the configuration file or resets it to its default values. ## Configuration File Format
 
-## 配置文件格式
-
-配置文件采用 INI 格式，包含以下部分：
+The configuration file uses the INI format and consists of the following sections:
 
 ```ini
-# Registry 配置
+# Registry Configuration
 [registry]
 registry_url=https://saladin510-orangeyouhome-erath.online
 connection_timeout=30
 
-# 性能设置
+# Performance Settings
 [performance]
 max_concurrent_ops=32
 
-# 目录配置（通常自动设置）
+# Directory Configuration (usually set automatically)
 [directories]
 packages_dir=/home/user/.clhfm/packages
 cache_dir=/home/user/.clhfm/cache
 registry_dir=/home/user/.clhfm/registry
 ```
 
-## 配置参数详解
+## Configuration Parameters in Detail
 
-### Registry 配置
+### Registry Configuration
 
-| 参数 | 类型 | 默认值 | 说明 |
-|-----|-----|--------|------|
-| registry_url | 字符串 | https://saladin510-orangeyouhome-erath.online | 包仓库 URL |
-| connection_timeout | 整数 | 30 | HTTP 连接超时（秒） |
+| Parameter | Type | Default Value | Description |
+|-----------|------|---------------|-------------|
+| registry_url | String | https://saladin510-orangeyouhome-erath.online | URL of the package registry |
+| connection_timeout | Integer | 30 | HTTP connection timeout (in seconds) |
 
-### 性能配置
+### Performance Configuration
 
-| 参数 | 类型 | 默认值 | 说明 |
-|-----|-----|--------|------|
-| max_concurrent_ops | 整数 | 32 | 最大并发操作数（利用无锁架构） |
+| Parameter | Type | Default Value | Description |
+|-----------|------|---------------|-------------|
+| max_concurrent_ops | Integer | 32 | Maximum number of concurrent operations (utilizing a lock-free architecture) |
 
-### 目录配置
+### Directory Configuration
 
-| 参数 | 类型 | 默认值 | 说明 |
-|-----|-----|--------|------|
-| packages_dir | 字符串 | ~/.clhfm/packages | 已安装包存储目录 |
-| cache_dir | 字符串 | ~/.clhfm/cache | 包缓存目录 |
-| registry_dir | 字符串 | ~/.clhfm/registry | 包注册表目录 |
+| Parameter | Type | Default Value | Description |
+|-----------|------|---------------|-------------|
+| packages_dir | String | ~/.clhfm/packages | Directory for storing installed packages |
+| cache_dir | String | ~/.clhfm/cache | Directory for package caching |
+| registry_dir | String | ~/.clhfm/registry | Directory for the package registry |
 
-## 常见场景
+## Common Scenarios
 
-### 场景 1：切换到自定义 Registry
+### Scenario 1: Switching to a Custom Registry
 
 ```bash
-# 查看当前 Registry
+# View the current registry URL
 $ clhfm config get registry_url
 https://saladin510-orangeyouhome-erath.online
 
-# 切换到本地 Registry
+# Switch to a local registry
 $ clhfm config set registry_url http://localhost:8080/registry
 
-# 验证改动
+# Verify the changes
 $ clhfm config get registry_url
 http://localhost:8080/registry
 ```
 
-### 场景 2：优化高并发性能
+### Scenario 2: Optimizing Performance for High Concurrency
 
 ```bash
-# 当进行大量并发安装时，增加并发限制
+# Increase the concurrency limit when performing a large number of simultaneous installations
 $ clhfm config set max_concurrent_ops 128
 
-# 验证
+# Verify
 $ clhfm config get max_concurrent_ops
 128
 ```
 
-### 场景 3：调整网络超时
+### Scenario 3: Adjusting Network Timeouts
 
-如果网络慢，可以增加超时时间：
+If the network is slow, you can increase the timeout duration:
 
 ```bash
 clhfm config set connection_timeout 60
 ```
 
-### 场景 4：查看所有配置
+### Scenario 4: Viewing All Configurations
 
 ```bash
 $ clhfm config show
@@ -159,76 +157,74 @@ Cache Directory:     /home/user/.clhfm/cache
 Registry Directory:  /home/user/.clhfm/registry
 ```
 
-## 配置文件示例
+## Configuration File Example
 
-查看 `config/config.ini.example` 获得完整示例。
+See `config/config.ini.example` for a complete example. ## Automatic Configuration Management
 
-## 配置文件的自动管理
+- **First Run**: Automatically creates `~/.clhfm/config.ini`.
+- **If Missing**: Uses built-in default values.
+- **Manual Modification**: Edit the `~/.clhfm/config.ini` file directly.
+- **Command-Line Modification**: Use the `clhfm config set` command.
 
-- **首次运行**：自动创建 `~/.clhfm/config.ini`
-- **不存在时**：使用内置默认值
-- **手动修改**：直接编辑 `~/.clhfm/config.ini` 文件
-- **命令行修改**：使用 `clhfm config set` 命令
+## Configuration File Path Resolution
 
-## 配置文件路径的确定规则
+The system determines the configuration directory based on the following priority:
 
-系统按照以下优先级确定配置目录：
+1. The `.clhfm` directory under the `$HOME` environment variable.
+2. If `$HOME` is not set, the user's home directory is retrieved via `getpwuid()`.
+3. As a final fallback, it defaults to `/tmp/.clhfm`.
 
-1. 环境变量 `$HOME` 下的 `.clhfm` 目录
-2. 如果 `$HOME` 不存在，使用 `getpwuid()` 获得用户主目录
-3. 最后降级到 `/tmp/.clhfm`
+## Configuration Notes
 
-## 配置注意事项
+- **Registry URL**: Must be a valid URL; supports both HTTP and HTTPS.
+- **Timeout**: Specified in seconds; a recommended range is 10–300.
+- **Max Concurrent Ops**: Subject to system file descriptor limits; it is recommended not to exceed 1024.
+- **Comments**: Lines beginning with `#` or `;` are treated as comments.
 
-- **Registry URL**：必须是有效的 URL，支持 HTTP 和 HTTPS
-- **Timeout**：以秒为单位，建议范围 10-300
-- **Max Concurrent Ops**：与系统文件描述符限制相关，建议不超过 1024
-- **注释**：以 `#` 或 `;` 开头的行被视为注释
+## Configuration Hot-Reloading
 
-## 配置热加载
+Configuration parameters are loaded at the following times:
 
-配置参数在以下时机加载：
+1. **Program Startup**: `config.ini` is loaded automatically.
+2. **Command-Line Updates**: Changes take effect immediately and are saved to the file.
+3. **Manual Editing**: Changes are loaded upon the next program execution.
 
-1. **程序启动**：自动加载 `config.ini`
-2. **命令行设置**：立即生效并保存到文件
-3. **手动编辑**：下次运行时加载
+## Troubleshooting Configuration Issues
 
-## 调试配置问题
+If you encounter issues with your configuration file, you can:
 
-如果配置文件有问题，you can：
+1. Delete the configuration file: `rm ~/.clhfm/config.ini`
+2. Re-initialize: `clhfm config init`
+3. View the current configuration: `clhfm config show`
 
-1. 删除配置文件：`rm ~/.clhfm/config.ini`
-2. 重新初始化：`clhfm config init`
-3. 查看当前配置：`clhfm config show`
+## Configuration Optimization Suggestions
 
-## 配置优化建议
-
-### 对于开发环境
+### For Development Environments
 ```bash
 clhfm config set max_concurrent_ops 16
 clhfm config set connection_timeout 30
 ```
 
-### 对于 CI/CD 环境
+### For CI/CD Environments
 ```bash
 clhfm config set max_concurrent_ops 64
 clhfm config set connection_timeout 10
 ```
 
-### 对于生产环境
+### For Production Environments
 ```bash
-clhfm config set max_concurrent_ops 32
+clhfm config set max_concurrent_ops
+``` 32
 clhfm config set connection_timeout 60
 ```
 
-## 未来扩展
+## Future Extensions
 
-计划中的配置功能：
+Planned configuration features:
 
-- [ ] 多个 Registry 支持（fallback mechanism）
-- [ ] 镜像配置
-- [ ] 包签名验证开关
-- [ ] 日志级别配置
-- [ ] 缓存策略配置
-- [ ] 代理设置
-
+- [ ] Support for multiple registries (fallback mechanism)
+- [ ] Mirror configuration
+- [ ] Toggle for package signature verification
+- [ ] Log level configuration
+- [ ] Cache policy configuration
+- [ ] Proxy settings
